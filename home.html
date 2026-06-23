@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Sorry Jayesha ❤️</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+
+.title{
+font-size:3rem;
+margin-bottom:20px;
+animation:pulse 2s infinite;
+}
+
+.subtitle{
+font-size:18px;
+line-height:1.8;
+margin-top:20px;
+}
+
+#typed{
+font-size:22px;
+font-weight:500;
+min-height:70px;
+margin-top:20px;
+color:white;
+}
+
+@keyframes pulse{
+0%{
+transform:scale(1);
+}
+50%{
+transform:scale(1.05);
+}
+100%{
+transform:scale(1);
+}
+}
+
+</style>
+
+</head>
+<body>
+
+<audio id="bgmusic" autoplay loop>
+<source src="assets/music/O Sanam Akhil Sachdeva Song.mp3">
+</audio>
+
+<button id="musicBtn">
+🔊 Music
+</button>
+
+<div class="card">
+
+<h1 class="title">
+Sorry Jayesha ❤️
+</h1>
+
+<h2 id="typed"></h2>
+
+<p class="subtitle">
+
+Every heartbeat reminds me of you.
+
+I know I made mistakes, but my feelings are true.
+
+No matter how far we are,
+
+you will always have a special place in my heart ❤️
+
+</p>
+
+<div class="teddy-container">
+
+<img src="assets/images/milk-mocha.gif"
+class="teddy">
+
+</div>
+
+<br>
+
+<button onclick="nextPage()">
+Start Our Journey ❤️
+</button>
+
+</div>
+
+<script src="js/main.js"></script>
+
+<script>
+
+function nextPage(){
+
+window.location.href="message.html";
+
+}
+
+const text="You are the most beautiful chapter of my life ❤️";
+
+let i=0;
+
+function typing(){
+
+if(i<text.length){
+
+document.getElementById("typed").innerHTML+=text.charAt(i);
+
+i++;
+
+setTimeout(typing,70);
+
+}
+
+}
+
+typing();
+
+const music=document.getElementById("bgmusic");
+const musicBtn=document.getElementById("musicBtn");
+
+musicBtn.onclick=()=>{
+
+if(music.paused){
+
+music.play();
+
+musicBtn.innerHTML="🔊 Music";
+
+}else{
+
+music.pause();
+
+musicBtn.innerHTML="🔇 Muted";
+
+}
+
+};
+
+</script>
+
+</body>
+</html>

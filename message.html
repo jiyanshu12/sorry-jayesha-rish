@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Message For You ❤️</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+
+.message-text{
+font-size:18px;
+line-height:2;
+margin-top:20px;
+min-height:250px;
+white-space:pre-line;
+}
+
+.fade{
+animation:fadeIn 1.5s ease;
+}
+
+@keyframes fadeIn{
+from{
+opacity:0;
+transform:translateY(40px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+</style>
+
+</head>
+<body>
+
+<audio id="bgmusic" autoplay loop>
+<source src="assets/music/O Sanam Akhil Sachdeva Song.mp3">
+</audio>
+
+<button id="musicBtn">
+🔊 Music
+</button>
+
+<div class="card fade">
+
+<h1>Dear Jayesha ❤️</h1>
+
+<div class="message-text" id="typing"></div>
+
+<div class="teddy-container">
+
+<img src="assets/images/milk-mocha.gif"
+class="teddy">
+
+</div>
+
+<br>
+
+<button onclick="nextPage()">
+Our Beautiful Memories 📸
+</button>
+
+</div>
+
+<script src="js/main.js"></script>
+
+<script>
+
+function nextPage(){
+
+window.location.href="memories.html";
+
+}
+
+const text=`I know I made mistakes.
+
+Maybe I hurt you and for that I am truly sorry.
+
+Every memory with you means the world to me.
+
+You are the reason behind many smiles in my life.
+
+No matter how far we are,
+
+you will always have a special place in my heart ❤️`;
+
+let i=0;
+
+function typeWriter(){
+
+if(i<text.length){
+
+document.getElementById("typing").innerHTML+=text.charAt(i);
+
+i++;
+
+setTimeout(typeWriter,40);
+
+}
+
+}
+
+typeWriter();
+
+const music=document.getElementById("bgmusic");
+const musicBtn=document.getElementById("musicBtn");
+
+musicBtn.onclick=()=>{
+
+if(music.paused){
+
+music.play();
+musicBtn.innerHTML="🔊 Music";
+
+}else{
+
+music.pause();
+musicBtn.innerHTML="🔇 Muted";
+
+}
+
+};
+
+</script>
+<footer>
+    Created by Jiyanshu Chakraborty © 2026
+</footer>
+</body>
+</html>
+

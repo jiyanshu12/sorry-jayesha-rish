@@ -1,0 +1,176 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Beautiful Memories ❤️</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+
+.slider-container{
+width:320px;
+height:450px;
+margin:25px auto;
+position:relative;
+overflow:hidden;
+border-radius:25px;
+box-shadow:0 10px 30px rgba(0,0,0,.3);
+}
+
+.slide{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+object-fit:cover;
+opacity:0;
+transition:1s;
+border-radius:25px;
+}
+
+.slide.active{
+opacity:1;
+}
+
+.quote{
+margin-top:25px;
+font-size:18px;
+font-style:italic;
+line-height:1.8;
+min-height:70px;
+animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+
+from{
+opacity:.5;
+}
+
+to{
+opacity:1;
+}
+
+}
+
+@media(max-width:768px){
+
+.slider-container{
+width:280px;
+height:400px;
+}
+
+}
+
+</style>
+
+</head>
+<body>
+
+<audio id="bgmusic" autoplay loop>
+<source src="assets/music/O Sanam Akhil Sachdeva Song.mp3">
+</audio>
+
+<button id="musicBtn">
+🔊 Music
+</button>
+
+<div class="card">
+
+<h1>
+Our Beautiful Memories ❤️
+</h1>
+
+<div class="slider-container">
+
+<img src="assets/images/photo1.jpeg"
+class="slide active">
+
+<img src="assets/images/photo2.jpeg"
+class="slide">
+
+<img src="assets/images/photo3.jpeg"
+class="slide">
+
+</div>
+
+<div class="quote" id="quote">
+
+"Every picture reminds me how lucky I was to have you ❤️"
+
+</div>
+
+<div class="teddy-container">
+
+<img src="assets/images/milk-mocha.gif"
+class="teddy">
+
+</div>
+
+<br>
+
+<button onclick="nextPage()">
+Read My Letter 💌
+</button>
+
+</div>
+
+<script>
+
+function nextPage(){
+
+window.location.href="letter.html";
+
+}
+
+const slides=document.querySelectorAll(".slide");
+
+const quotes=[
+
+"Every picture reminds me how lucky I was to have you ❤️",
+
+"Some memories never fade, they stay forever in the heart ❤️",
+
+"I miss those smiles and beautiful moments ❤️"
+
+];
+
+let current=0;
+
+setInterval(()=>{
+
+slides[current].classList.remove("active");
+
+current=(current+1)%slides.length;
+
+slides[current].classList.add("active");
+
+document.getElementById("quote").innerHTML=quotes[current];
+
+},3000);
+
+const music=document.getElementById("bgmusic");
+
+document.getElementById("musicBtn").onclick=()=>{
+
+if(music.paused){
+
+music.play();
+
+}else{
+
+music.pause();
+
+}
+
+};
+
+</script>
+
+</body>
+</html>
+

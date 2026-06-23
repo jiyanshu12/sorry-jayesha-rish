@@ -1,0 +1,168 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Letter To You ❤️</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+
+.letter-content{
+text-align:left;
+margin-top:20px;
+padding:15px;
+}
+
+#typing{
+font-size:18px;
+line-height:2;
+white-space:pre-line;
+min-height:380px;
+}
+
+.signature{
+margin-top:30px;
+text-align:right;
+font-size:24px;
+font-weight:600;
+color:white;
+}
+
+.letter-title{
+margin-bottom:25px;
+}
+
+@media(max-width:768px){
+
+#typing{
+font-size:16px;
+line-height:1.9;
+min-height:320px;
+}
+
+.signature{
+font-size:20px;
+}
+
+}
+
+</style>
+
+</head>
+<body>
+
+<audio id="bgmusic" autoplay loop>
+<source src="assets/music/O Sanam Akhil Sachdeva Song.mp3">
+</audio>
+
+<button id="musicBtn">
+🔊 Music
+</button>
+
+<div class="card">
+
+<h1 class="letter-title">
+💌 My Letter To You ❤️
+</h1>
+
+<div class="letter-content">
+
+<div id="typing"></div>
+
+<div class="signature">
+
+Forever Yours,<br>
+Rish ❤️
+
+</div>
+
+</div>
+
+<div class="teddy-container">
+
+<img src="assets/images/milk-mocha.gif"
+class="teddy">
+
+</div>
+
+<br>
+
+<button onclick="nextPage()">
+Final Surprise 🎁
+</button>
+
+</div>
+
+<script>
+
+function nextPage(){
+
+window.location.href="final.html";
+
+}
+
+const text=`Dear Jayesha ❤️,
+
+I know I made mistakes.
+
+Maybe I hurt you, and for that I am truly sorry.
+
+Not a single day passes without thinking about you.
+
+Every smile, every conversation, every memory with you means everything to me.
+
+I don't want perfection.
+
+I just want another chance.
+
+No matter what happens, a part of my heart will always belong to you.
+
+Thank you for all the beautiful memories.
+
+ ❤️`;
+
+let i=0;
+
+function typeWriter(){
+
+if(i<text.length){
+
+document.getElementById("typing").innerHTML += text.charAt(i);
+
+i++;
+
+setTimeout(typeWriter,35);
+
+}
+
+}
+
+typeWriter();
+
+const music=document.getElementById("bgmusic");
+const musicBtn=document.getElementById("musicBtn");
+
+musicBtn.onclick=()=>{
+
+if(music.paused){
+
+music.play();
+musicBtn.innerHTML="🔊 Music";
+
+}else{
+
+music.pause();
+musicBtn.innerHTML="🔇 Muted";
+
+}
+
+};
+
+</script>
+
+</body>
+</html>
+
